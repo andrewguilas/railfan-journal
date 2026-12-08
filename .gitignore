@@ -1,2 +1,3 @@
-/Rubrics
-/.github
+/Rubrics/
+/.github/
+/config/database.php
