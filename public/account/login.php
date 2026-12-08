@@ -10,7 +10,7 @@ if (!isset($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 
-$pageTitle = 'Sign In - Railfan Journal';
+$pageTitle = 'Log In - Railfan Journal';
 $errorMessage = '';
 $username = '';
 
@@ -39,14 +39,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['user_id'] = (int) $user['user_id'];
                 $_SESSION['username'] = $user['username'];
                 $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+                $_SESSION['flash_message'] = 'You are logged in.';
                 header('Location: /index.php');
                 exit;
             } else {
                 $errorMessage = 'Username or password is incorrect.';
             }
         } catch (PDOException $exception) {
-            error_log('Account sign-in failed: ' . $exception->getMessage());
-            $errorMessage = 'We could not sign you in right now. Please try again later.';
+            error_log('Account login failed: ' . $exception->getMessage());
+            $errorMessage = 'We could not log you in right now. Please try again later.';
         }
     }
 }
@@ -55,8 +56,8 @@ require dirname(dirname(__DIR__)) . DIRECTORY_SEPARATOR
     . 'includes' . DIRECTORY_SEPARATOR . 'header.php';
 ?>
 <section class="account-form">
-    <h1>Sign in</h1>
-    <p>Sign in to access your personal railfan journal.</p>
+    <h1>Log in</h1>
+    <p>Log in to access your personal railfan journal.</p>
 
     <?php if ($errorMessage !== ''): ?>
         <p class="form-message form-message--error" role="alert">
@@ -92,7 +93,7 @@ require dirname(dirname(__DIR__)) . DIRECTORY_SEPARATOR
             required
         >
 
-        <button type="submit">Sign in</button>
+        <button type="submit">Log in</button>
     </form>
 </section>
 <?php

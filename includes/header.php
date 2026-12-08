@@ -7,6 +7,9 @@ if (isset($_SESSION['user_id']) && !isset($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 
+$flashMessage = $_SESSION['flash_message'] ?? '';
+unset($_SESSION['flash_message']);
+
 $pageTitle = $pageTitle ?? 'Railfan Journal';
 ?>
 <!DOCTYPE html>
@@ -25,7 +28,7 @@ $pageTitle = $pageTitle ?? 'Railfan Journal';
                 <a href="/index.php">Home</a>
                 <?php if (!isset($_SESSION['user_id'])): ?>
                     <a href="/account/register.php">Register</a>
-                    <a href="/account/login.php">Sign in</a>
+                    <a href="/account/login.php">Log in</a>
                 <?php else: ?>
                     <a href="/account/index.php">My Journal</a>
                     <span>
@@ -44,3 +47,8 @@ $pageTitle = $pageTitle ?? 'Railfan Journal';
         </div>
     </header>
     <main class="site-main">
+        <?php if ($flashMessage !== ''): ?>
+            <p class="form-message form-message--success" role="status">
+                <?= htmlspecialchars($flashMessage, ENT_QUOTES, 'UTF-8') ?>
+            </p>
+        <?php endif; ?>

@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'password_hash' => password_hash($password, PASSWORD_DEFAULT),
             ]);
 
-            $successMessage = 'Account created. You can now sign in.';
+            $successMessage = 'Account created. You can now log in.';
             $username = '';
         } catch (PDOException $exception) {
             if ($exception->getCode() === '23000') {
