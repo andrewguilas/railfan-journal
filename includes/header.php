@@ -1,4 +1,15 @@
 <?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+if (isset($_SESSION['user_id']) && !isset($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+$flashMessage = $_SESSION['flash_message'] ?? '';
+unset($_SESSION['flash_message']);
+
 $pageTitle = $pageTitle ?? 'Railfan Journal';
 ?>
 <!DOCTYPE html>
@@ -15,7 +26,29 @@ $pageTitle = $pageTitle ?? 'Railfan Journal';
             <a class="site-title" href="/index.php">Railfan Journal</a>
             <nav aria-label="Main navigation">
                 <a href="/index.php">Home</a>
+                <?php if (!isset($_SESSION['user_id'])): ?>
+                    <a href="/account/register.php">Register</a>
+                    <a href="/account/login.php">Log in</a>
+                <?php else: ?>
+                    <a href="/account/index.php">My Journal</a>
+                    <span>
+                        Logged in as <?= htmlspecialchars($_SESSION['username'] ?? 'Account', ENT_QUOTES, 'UTF-8') ?>
+                    </span>
+                    <form class="logout-form" method="post" action="/account/logout.php">
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>"
+                        >
+                        <button type="submit">Log out</button>
+                    </form>
+                <?php endif; ?>
             </nav>
         </div>
     </header>
     <main class="site-main">
+        <?php if ($flashMessage !== ''): ?>
+            <p class="form-message form-message--success" role="status">
+                <?= htmlspecialchars($flashMessage, ENT_QUOTES, 'UTF-8') ?>
+            </p>
+        <?php endif; ?>

@@ -1,5 +1,11 @@
 USE railfan_journal;
 
+CREATE TABLE IF NOT EXISTS User (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS Railroad (
     railroad_id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -76,16 +82,19 @@ CREATE TABLE IF NOT EXISTS Location (
 
 CREATE TABLE IF NOT EXISTS Session (
     session_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
     location_id INT NOT NULL,
     date DATE NOT NULL,
     start_time TIME NOT NULL,
     end_time TIME,
     notes TEXT,
+    FOREIGN KEY (user_id) REFERENCES User(user_id),
     FOREIGN KEY (location_id) REFERENCES Location(location_id)
 );
 
 CREATE TABLE IF NOT EXISTS Sighting (
     sighting_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
     session_id INT,
     location_id INT,
     railroad_id INT NOT NULL,
@@ -95,6 +104,7 @@ CREATE TABLE IF NOT EXISTS Sighting (
     time TIME,
     direction VARCHAR(20),
     notes TEXT,
+    FOREIGN KEY (user_id) REFERENCES User(user_id),
     FOREIGN KEY (session_id) REFERENCES Session(session_id),
     FOREIGN KEY (location_id) REFERENCES Location(location_id),
     FOREIGN KEY (railroad_id) REFERENCES Railroad(railroad_id),
@@ -116,11 +126,13 @@ CREATE TABLE IF NOT EXISTS SightingEquipment (
 
 CREATE TABLE IF NOT EXISTS Journey (
     journey_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
     title VARCHAR(100) NOT NULL,
     destination VARCHAR(100) NOT NULL,
     start_date DATE NOT NULL,
     end_date DATE,
-    notes TEXT
+    notes TEXT,
+    FOREIGN KEY (user_id) REFERENCES User(user_id)
 );
 
 CREATE TABLE IF NOT EXISTS Ride (
@@ -174,9 +186,11 @@ CREATE TABLE IF NOT EXISTS Expense (
 
 CREATE TABLE IF NOT EXISTS Photo (
     photo_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
     file_path VARCHAR(255) NOT NULL,
     date DATE,
-    caption TEXT
+    caption TEXT,
+    FOREIGN KEY (user_id) REFERENCES User(user_id)
 );
 
 CREATE TABLE IF NOT EXISTS PhotoAssociation (
@@ -197,14 +211,6 @@ CREATE TABLE IF NOT EXISTS PhotoAssociation (
         OR journey_id IS NOT NULL
         OR ride_id IS NOT NULL
     )
-);
-
--- account management
-
-CREATE TABLE IF NOT EXISTS User (
-    user_id INT AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(50) NOT NULL UNIQUE,
-    password_hash VARCHAR(255) NOT NULL
 );
 
 SHOW TABLES;
