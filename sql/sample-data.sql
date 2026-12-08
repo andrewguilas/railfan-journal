@@ -150,4 +150,3 @@ VALUES
 
 
 COMMIT;
-railfan_journal
