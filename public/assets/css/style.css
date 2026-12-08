@@ -51,6 +51,24 @@ body {
     text-decoration: underline;
 }
 
+.encyclopedia-nav {
+    background: #4a3d31;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    padding: 0.65rem 1rem;
+}
+
+.encyclopedia-nav a {
+    color: #fff;
+}
+
+.encyclopedia-nav a[aria-current="page"] {
+    font-weight: bold;
+    text-decoration-thickness: 0.15rem;
+}
+
 .site-title {
     font-size: 1.25rem;
     font-weight: bold;
@@ -122,6 +140,26 @@ body {
     font-size: 1.5rem;
     font-weight: bold;
     margin: 0.25rem 0 0;
+}
+
+.record-table {
+    overflow-x: auto;
+}
+
+.record-table table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.record-table th,
+.record-table td {
+    border-bottom: 1px solid #d8d0c4;
+    padding: 0.75rem;
+    text-align: left;
+}
+
+.record-table th {
+    background: #f4f0e9;
 }
 
 .site-footer {
