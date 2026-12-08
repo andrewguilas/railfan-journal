@@ -3,6 +3,10 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+if (isset($_SESSION['user_id']) && !isset($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
 $pageTitle = $pageTitle ?? 'Railfan Journal';
 ?>
 <!DOCTYPE html>
@@ -22,6 +26,18 @@ $pageTitle = $pageTitle ?? 'Railfan Journal';
                 <?php if (!isset($_SESSION['user_id'])): ?>
                     <a href="/account/register.php">Register</a>
                     <a href="/account/login.php">Sign in</a>
+                <?php else: ?>
+                    <span>
+                        Logged in as <?= htmlspecialchars($_SESSION['username'] ?? 'Account', ENT_QUOTES, 'UTF-8') ?>
+                    </span>
+                    <form class="logout-form" method="post" action="/account/logout.php">
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>"
+                        >
+                        <button type="submit">Log out</button>
+                    </form>
                 <?php endif; ?>
             </nav>
         </div>

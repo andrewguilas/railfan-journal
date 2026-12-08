@@ -37,6 +37,20 @@ body {
     gap: 1rem;
 }
 
+.logout-form {
+    margin: 0;
+}
+
+.logout-form button {
+    background: transparent;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    padding: 0;
+    text-decoration: underline;
+}
+
 .site-title {
     font-size: 1.25rem;
     font-weight: bold;
