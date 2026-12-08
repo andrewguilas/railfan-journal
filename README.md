@@ -34,7 +34,7 @@ Railfan Journal is a PHP and MySQL website for recording train-watching outings,
    php -S 127.0.0.1:8000 -t public
    ```
 
-   Open [http://127.0.0.1:8000](http://127.0.0.1:8000) for the home page. To create an account, visit [http://127.0.0.1:8000/account/register.php](http://127.0.0.1:8000/account/register.php).
+   Open [http://127.0.0.1:8000](http://127.0.0.1:8000) for the home page.
 
 ## Optional sample data
 

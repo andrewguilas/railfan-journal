@@ -66,7 +66,9 @@ CREATE TABLE IF NOT EXISTS RouteSegment (
 CREATE TABLE IF NOT EXISTS ServiceSegment (
     service_id INT NOT NULL,
     segment_id INT NOT NULL,
+    segment_order INT NOT NULL,
     PRIMARY KEY (service_id, segment_id),
+    UNIQUE (service_id, segment_order),
     FOREIGN KEY (service_id) REFERENCES Service(service_id),
     FOREIGN KEY (segment_id) REFERENCES RouteSegment(segment_id)
 );

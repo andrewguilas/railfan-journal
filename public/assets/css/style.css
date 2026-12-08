@@ -51,6 +51,36 @@ body {
     text-decoration: underline;
 }
 
+.encyclopedia-nav {
+    background: #4a3d31;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    padding: 0.65rem 1rem;
+}
+
+.encyclopedia-nav a {
+    color: #fff;
+}
+
+.encyclopedia-nav a[aria-current="page"] {
+    font-weight: bold;
+    text-decoration-thickness: 0.15rem;
+}
+
+.page-action {
+    margin: 0 0 1rem;
+}
+
+.button-link {
+    background: #30271f;
+    color: #fff;
+    display: inline-block;
+    padding: 0.55rem 0.8rem;
+    text-decoration: none;
+}
+
 .site-title {
     font-size: 1.25rem;
     font-weight: bold;
@@ -122,6 +152,97 @@ body {
     font-size: 1.5rem;
     font-weight: bold;
     margin: 0.25rem 0 0;
+}
+
+.record-table {
+    overflow-x: auto;
+}
+
+.record-table table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.record-table th,
+.record-table td {
+    border-bottom: 1px solid #d8d0c4;
+    padding: 0.75rem;
+    text-align: left;
+}
+
+.record-table th {
+    background: #f4f0e9;
+}
+
+.record-details {
+    max-width: 32rem;
+}
+
+.record-details div {
+    border-bottom: 1px solid #d8d0c4;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 8rem 1fr;
+    padding: 0.75rem 0;
+}
+
+.record-details dt {
+    font-weight: bold;
+}
+
+.record-details dd {
+    margin: 0;
+}
+
+.management-types {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.management-types a {
+    border: 1px solid #30271f;
+    padding: 0.45rem 0.7rem;
+}
+
+.management-types a[aria-current="page"] {
+    background: #30271f;
+    color: #fff;
+}
+
+.management-form {
+    display: grid;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+    max-width: 32rem;
+}
+
+.management-form input,
+.management-form select {
+    box-sizing: border-box;
+    font: inherit;
+    padding: 0.55rem;
+    width: 100%;
+}
+
+.management-form button,
+.management-actions button {
+    background: #30271f;
+    border: 0;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    padding: 0.55rem 0.8rem;
+}
+
+.management-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.management-actions form {
+    display: inline;
 }
 
 .site-footer {
