@@ -182,6 +182,57 @@ body {
     margin: 0;
 }
 
+.management-types {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.management-types a {
+    border: 1px solid #30271f;
+    padding: 0.45rem 0.7rem;
+}
+
+.management-types a[aria-current="page"] {
+    background: #30271f;
+    color: #fff;
+}
+
+.management-form {
+    display: grid;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+    max-width: 32rem;
+}
+
+.management-form input,
+.management-form select {
+    box-sizing: border-box;
+    font: inherit;
+    padding: 0.55rem;
+    width: 100%;
+}
+
+.management-form button,
+.management-actions button {
+    background: #30271f;
+    border: 0;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    padding: 0.55rem 0.8rem;
+}
+
+.management-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.management-actions form {
+    display: inline;
+}
+
 .site-footer {
     color: #62594f;
     font-size: 0.9rem;
