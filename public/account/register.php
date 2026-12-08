@@ -1,6 +1,11 @@
 <?php
 session_start();
 
+if (isset($_SESSION['user_id'])) {
+    header('Location: /index.php');
+    exit;
+}
+
 if (!isset($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
@@ -46,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'password_hash' => password_hash($password, PASSWORD_DEFAULT),
             ]);
 
-            $successMessage = 'Account created. You can sign in once the login page is available.';
+            $successMessage = 'Account created. You can now sign in.';
             $username = '';
         } catch (PDOException $exception) {
             if ($exception->getCode() === '23000') {

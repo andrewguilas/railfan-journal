@@ -1,4 +1,8 @@
 <?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 $pageTitle = $pageTitle ?? 'Railfan Journal';
 ?>
 <!DOCTYPE html>
@@ -15,7 +19,10 @@ $pageTitle = $pageTitle ?? 'Railfan Journal';
             <a class="site-title" href="/index.php">Railfan Journal</a>
             <nav aria-label="Main navigation">
                 <a href="/index.php">Home</a>
-                <a href="/account/register.php">Register</a>
+                <?php if (!isset($_SESSION['user_id'])): ?>
+                    <a href="/account/register.php">Register</a>
+                    <a href="/account/login.php">Sign in</a>
+                <?php endif; ?>
             </nav>
         </div>
     </header>
