@@ -53,7 +53,11 @@ require $rootDirectory . DIRECTORY_SEPARATOR
                                 <?= htmlspecialchars($unit['railroad_name'], ENT_QUOTES, 'UTF-8') ?>
                                 (<?= htmlspecialchars($unit['railroad_abbreviation'], ENT_QUOTES, 'UTF-8') ?>)
                             </td>
-                            <td><?= htmlspecialchars($unit['unit_number'], ENT_QUOTES, 'UTF-8') ?></td>
+                            <td>
+                                <a href="/encyclopedia/equipment-detail.php?id=<?= (int) $unit['equipment_id'] ?>">
+                                    <?= htmlspecialchars($unit['unit_number'], ENT_QUOTES, 'UTF-8') ?>
+                                </a>
+                            </td>
                             <td><?= htmlspecialchars($unit['manufacturer_name'], ENT_QUOTES, 'UTF-8') ?></td>
                             <td><?= htmlspecialchars($unit['model_name'], ENT_QUOTES, 'UTF-8') ?></td>
                             <td><?= htmlspecialchars($unit['model_type'], ENT_QUOTES, 'UTF-8') ?></td>
