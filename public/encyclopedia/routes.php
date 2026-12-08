@@ -37,6 +37,7 @@ foreach ($segments as $segment) {
     $serviceId = (int) $segment['service_id'];
     if (!isset($services[$serviceId])) {
         $services[$serviceId] = [
+            'id' => $serviceId,
             'name' => $segment['service_name'],
             'wikipedia_url' => $segment['wikipedia_url'],
             'segments' => [],
@@ -96,7 +97,11 @@ require $rootDirectory . DIRECTORY_SEPARATOR
     <?php else: ?>
         <?php foreach ($services as $service): ?>
             <section class="route-service">
-                <h2><?= htmlspecialchars($service['name'], ENT_QUOTES, 'UTF-8') ?></h2>
+                <h2>
+                    <a href="/encyclopedia/route-detail.php?id=<?= (int) $service['id'] ?>">
+                        <?= htmlspecialchars($service['name'], ENT_QUOTES, 'UTF-8') ?>
+                    </a>
+                </h2>
                 <?php if ($service['wikipedia_url'] !== null && $service['wikipedia_url'] !== ''): ?>
                     <p>
                         <a
@@ -116,18 +121,21 @@ require $rootDirectory . DIRECTORY_SEPARATOR
                                 <tr>
                                     <th scope="col">Station Code</th>
                                     <th scope="col">Station Name</th>
-                                    <th scope="col">City, State</th>
+                                    <th scope="col">City</th>
+                                    <th scope="col">State</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <?php foreach ($service['stations'] as $station): ?>
                                     <tr>
-                                        <td><?= htmlspecialchars($station['code'], ENT_QUOTES, 'UTF-8') ?></td>
-                                        <td><?= htmlspecialchars($station['name'], ENT_QUOTES, 'UTF-8') ?></td>
                                         <td>
-                                            <?= htmlspecialchars($station['city'], ENT_QUOTES, 'UTF-8') ?>,
-                                            <?= htmlspecialchars($station['state'], ENT_QUOTES, 'UTF-8') ?>
+                                            <a href="/encyclopedia/station-detail.php?code=<?= urlencode($station['code']) ?>">
+                                                <?= htmlspecialchars($station['code'], ENT_QUOTES, 'UTF-8') ?>
+                                            </a>
                                         </td>
+                                        <td><?= htmlspecialchars($station['name'], ENT_QUOTES, 'UTF-8') ?></td>
+                                        <td><?= htmlspecialchars($station['city'], ENT_QUOTES, 'UTF-8') ?></td>
+                                        <td><?= htmlspecialchars($station['state'], ENT_QUOTES, 'UTF-8') ?></td>
                                     </tr>
                                 <?php endforeach; ?>
                             </tbody>

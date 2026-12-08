@@ -36,7 +36,11 @@ require $rootDirectory . DIRECTORY_SEPARATOR
                 <tbody>
                     <?php foreach ($stations as $station): ?>
                         <tr>
-                            <td><?= htmlspecialchars($station['station_code'], ENT_QUOTES, 'UTF-8') ?></td>
+                            <td>
+                                <a href="/encyclopedia/station-detail.php?code=<?= urlencode($station['station_code']) ?>">
+                                    <?= htmlspecialchars($station['station_code'], ENT_QUOTES, 'UTF-8') ?>
+                                </a>
+                            </td>
                             <td><?= htmlspecialchars($station['name'], ENT_QUOTES, 'UTF-8') ?></td>
                             <td><?= htmlspecialchars($station['city'], ENT_QUOTES, 'UTF-8') ?></td>
                             <td><?= htmlspecialchars($station['state'], ENT_QUOTES, 'UTF-8') ?></td>
