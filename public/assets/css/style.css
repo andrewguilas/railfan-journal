@@ -31,10 +31,61 @@ body {
     color: inherit;
 }
 
+.site-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
 .site-title {
     font-size: 1.25rem;
     font-weight: bold;
     text-decoration: none;
+}
+
+.account-form {
+    margin: 0 auto;
+    max-width: 32rem;
+}
+
+.account-form form {
+    display: grid;
+    gap: 0.6rem;
+}
+
+.account-form input {
+    box-sizing: border-box;
+    font: inherit;
+    padding: 0.55rem;
+    width: 100%;
+}
+
+.account-form button {
+    background: #30271f;
+    border: 0;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    margin-top: 0.5rem;
+    padding: 0.7rem 1rem;
+}
+
+.form-help {
+    color: #62594f;
+    font-size: 0.9rem;
+    margin: 0 0 0.5rem;
+}
+
+.form-message {
+    padding: 0.75rem 1rem;
+}
+
+.form-message--success {
+    background: #e8f3e8;
+}
+
+.form-message--error {
+    background: #f8e9e5;
 }
 
 .site-footer {

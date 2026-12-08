@@ -6,9 +6,9 @@ USE railfan_journal;
 
 -- account management
 
-INSERT INTO User (username, password_hash)
-VALUES
-    ('test_user', 'placeholder_hash');
+-- Register an account before loading sample data. The personal sample records
+-- will belong to the first account in this development database.
+SET @sample_user_id = (SELECT MIN(user_id) FROM User);
 
 -- railroad encyclopedia
 
@@ -67,12 +67,12 @@ VALUES
 
 INSERT INTO Session (user_id, location_id, date, start_time, end_time, notes)
 VALUES
-    (1, 1, '2026-12-01', '10:00:00', '12:00:00', 'Morning train watching');
+    (@sample_user_id, 1, '2026-12-01', '10:00:00', '12:00:00', 'Morning train watching');
 
 INSERT INTO Sighting (user_id, session_id, railroad_id, service_id, train_number, date, time, direction)
 VALUES
-    (1, 1, 1, 1, '151', '2026-12-01', '10:15:00', 'Southbound'),
-    (1, 1, 1, 2, '20', '2026-12-01', '11:30:00', 'Northbound');
+    (@sample_user_id, 1, 1, 1, '151', '2026-12-01', '10:15:00', 'Southbound'),
+    (@sample_user_id, 1, 1, 2, '20', '2026-12-01', '11:30:00', 'Northbound');
 
 INSERT INTO SightingEquipment (sighting_id, equipment_id)
 VALUES
@@ -84,7 +84,7 @@ VALUES
 
 INSERT INTO Journey (user_id, title, destination, start_date, end_date, notes)
 VALUES
-    (1, 'Day Trip to Culpeper', 'Culpeper, VA', '2026-12-05', '2026-12-05', 'Weekend trip');
+    (@sample_user_id, 'Day Trip to Culpeper', 'Culpeper, VA', '2026-12-05', '2026-12-05', 'Weekend trip');
 
 INSERT INTO Ride (
     journey_id,
@@ -137,8 +137,8 @@ VALUES
 
 INSERT INTO Photo (user_id, file_path, date, caption)
 VALUES
-    (1, 'photos/sample1.jpg', '2026-12-01', 'Amtrak locomotive at Charlottesville'),
-    (1, 'photos/sample2.jpg', '2026-12-05', 'Day trip to Culpeper');
+    (@sample_user_id, 'photos/sample1.jpg', '2026-12-01', 'Amtrak locomotive at Charlottesville'),
+    (@sample_user_id, 'photos/sample2.jpg', '2026-12-05', 'Day trip to Culpeper');
 
 INSERT INTO PhotoAssociation (photo_id, sighting_id, equipment_id)
 VALUES

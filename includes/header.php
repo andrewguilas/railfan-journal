@@ -15,6 +15,7 @@ $pageTitle = $pageTitle ?? 'Railfan Journal';
             <a class="site-title" href="/index.php">Railfan Journal</a>
             <nav aria-label="Main navigation">
                 <a href="/index.php">Home</a>
+                <a href="/account/register.php">Register</a>
             </nav>
         </div>
     </header>
