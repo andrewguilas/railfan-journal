@@ -27,6 +27,7 @@ $pageTitle = $pageTitle ?? 'Railfan Journal';
                     <a href="/account/register.php">Register</a>
                     <a href="/account/login.php">Sign in</a>
                 <?php else: ?>
+                    <a href="/account/index.php">My Journal</a>
                     <span>
                         Logged in as <?= htmlspecialchars($_SESSION['username'] ?? 'Account', ENT_QUOTES, 'UTF-8') ?>
                     </span>

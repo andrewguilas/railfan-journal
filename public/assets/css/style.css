@@ -102,6 +102,28 @@ body {
     background: #f8e9e5;
 }
 
+.record-counts {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    margin: 1.5rem 0;
+}
+
+.record-counts div {
+    background: #f4f0e9;
+    padding: 1rem;
+}
+
+.record-counts dt {
+    color: #62594f;
+}
+
+.record-counts dd {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0.25rem 0 0;
+}
+
 .site-footer {
     color: #62594f;
     font-size: 0.9rem;
