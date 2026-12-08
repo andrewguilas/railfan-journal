@@ -79,15 +79,15 @@ VALUES
 
 INSERT INTO Station (station_code, name, city, state, latitude, longitude)
 VALUES
-    ('CVS', 'Union Station', 'Charlottesville', 'VA', 38.0315, -78.4917),
-    ('CLP', 'Culpeper Station', 'Culpeper', 'VA', 38.4724, -77.9934),
-    ('WAS', 'Union Station', 'Washington', 'DC', 38.8971, -77.0064),
-    ('ALX', 'Alexandria Union Station', 'Alexandria', 'VA', 38.8065, -77.0625),
-    ('MSS', 'Manassas Station', 'Manassas', 'VA', 38.7502, -77.4728),
-    ('LYH', 'Kemper Street Station', 'Lynchburg', 'VA', 37.4066, -79.1569),
-    ('RNK', 'Roanoke Station', 'Roanoke', 'VA', 37.2726, -79.9408),
-    ('STA', 'Staunton Station', 'Staunton', 'VA', 38.1479, -79.0719),
-    ('DAN', 'Danville Station', 'Danville', 'VA', 36.5859, -79.3845);
+    ('CVS', 'Charlottesville', 'Charlottesville', 'VA', 38.0315, -78.4917),
+    ('CLP', 'Culpeper', 'Culpeper', 'VA', 38.4724, -77.9934),
+    ('WAS', 'Washington Union Station', 'Washington', 'DC', 38.8971, -77.0064),
+    ('ALX', 'Alexandria', 'Alexandria', 'VA', 38.8065, -77.0625),
+    ('MSS', 'Manassas', 'Manassas', 'VA', 38.7502, -77.4728),
+    ('LYH', 'Lynchburg', 'Lynchburg', 'VA', 37.4066, -79.1569),
+    ('RNK', 'Roanoke', 'Roanoke', 'VA', 37.2726, -79.9408),
+    ('STA', 'Staunton', 'Staunton', 'VA', 38.1479, -79.0719),
+    ('DAN', 'Danville', 'Danville', 'VA', 36.5859, -79.3845);
 
 INSERT INTO Service (name)
 VALUES
