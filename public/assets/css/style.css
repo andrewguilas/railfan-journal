@@ -1,0 +1,43 @@
+body {
+    margin: 0;
+    color: #29251f;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+.site-header {
+    background: #30271f;
+    color: #fff;
+}
+
+.site-header__content,
+.site-main,
+.site-footer {
+    box-sizing: border-box;
+    margin: 0 auto;
+    max-width: 64rem;
+    padding: 1rem;
+}
+
+.site-header__content {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    justify-content: space-between;
+}
+
+.site-header a {
+    color: inherit;
+}
+
+.site-title {
+    font-size: 1.25rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.site-footer {
+    color: #62594f;
+    font-size: 0.9rem;
+}
