@@ -2,13 +2,19 @@ USE railfan_journal;
 
 START TRANSACTION;
 
-USE railfan_journal;
-
 -- account management
 
--- Register an account before loading sample data. The personal sample records
--- will belong to the first account in this development database.
-SET @sample_user_id = (SELECT MIN(user_id) FROM User);
+-- Development-only sample account. The personal sample records belong to it.
+-- Login: sample_railfan / railfan123
+INSERT IGNORE INTO User (username, password_hash)
+VALUES (
+    'sample_railfan',
+    '$2y$12$8xYmNC3jn1gHM3FKyOFFWuwHFcb13cSkWUcf7Oc7.F6LHElufSbBi'
+);
+
+SET @sample_user_id = (
+    SELECT user_id FROM User WHERE username = 'sample_railfan'
+);
 
 -- railroad encyclopedia
 
@@ -22,20 +28,23 @@ INSERT INTO Manufacturer (name)
 VALUES
     ('GE Transportation'),
     ('Siemens Mobility'),
-    ('Bombardier Transportation');
+    ('Budd Company'),
+    ('Morrison-Knudsen'),
+    ('CAF');
 
 INSERT INTO EquipmentModel (manufacturer_id, name, type)
 VALUES
     (1, 'P42DC', 'Diesel Locomotive'),
     (2, 'ALC-42', 'Diesel Locomotive'),
     (2, 'ACS-64', 'Electric Locomotive'),
-    (3, 'Superliner II', 'Passenger Car');
+    (3, 'Amfleet I', 'Passenger Car'),
+    (3, 'Amfleet II', 'Passenger Car'),
+    (4, 'Viewliner I', 'Passenger Car'),
+    (5, 'Viewliner II', 'Passenger Car');
 
 INSERT INTO Equipment (model_id, railroad_id, unit_number)
 VALUES
-    (1, 1, '145'),
-    (2, 1, '300'),
-    (3, 1, '600');
+    (1, 1, '145');
 
 INSERT INTO Station (station_code, name, city, state, latitude, longitude)
 VALUES
@@ -76,8 +85,7 @@ VALUES
 
 INSERT INTO SightingEquipment (sighting_id, equipment_id)
 VALUES
-    (1, 1),
-    (2, 2);
+    (1, 1);
 
 
 -- amtrak travel journal
@@ -123,8 +131,7 @@ VALUES
 
 INSERT INTO RideEquipment (ride_id, equipment_id)
 VALUES
-    (1, 1),
-    (2, 2);
+    (1, 1);
 
 INSERT INTO Expense (journey_id, date, category, amount, description)
 VALUES

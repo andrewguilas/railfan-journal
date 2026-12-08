@@ -33,18 +33,18 @@ require $rootDirectory . DIRECTORY_SEPARATOR
             <table>
                 <thead>
                     <tr>
-                        <th scope="col">Manufacturer</th>
                         <th scope="col">Model</th>
                         <th scope="col">Type</th>
+                        <th scope="col">Manufacturer</th>
                         <th scope="col">Wikipedia</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php foreach ($models as $model): ?>
                         <tr>
-                            <td><?= htmlspecialchars($model['manufacturer_name'], ENT_QUOTES, 'UTF-8') ?></td>
                             <td><?= htmlspecialchars($model['name'], ENT_QUOTES, 'UTF-8') ?></td>
                             <td><?= htmlspecialchars($model['type'], ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><?= htmlspecialchars($model['manufacturer_name'], ENT_QUOTES, 'UTF-8') ?></td>
                             <td>
                                 <?php if ($model['wikipedia_url'] !== null && $model['wikipedia_url'] !== ''): ?>
                                     <a
