@@ -4,6 +4,11 @@ START TRANSACTION;
 
 USE railfan_journal;
 
+-- account management
+
+INSERT INTO User (username, password_hash)
+VALUES
+    ('test_user', 'placeholder_hash');
 
 -- railroad encyclopedia
 
@@ -60,14 +65,14 @@ INSERT INTO Location (name, city, state, latitude, longitude)
 VALUES
     ('Charlottesville Union Station', 'Charlottesville', 'VA', 38.0315, -78.4917);
 
-INSERT INTO Session (location_id, date, start_time, end_time, notes)
+INSERT INTO Session (user_id, location_id, date, start_time, end_time, notes)
 VALUES
-    (1, '2026-12-01', '10:00:00', '12:00:00', 'Morning train watching');
+    (1, 1, '2026-12-01', '10:00:00', '12:00:00', 'Morning train watching');
 
-INSERT INTO Sighting (session_id, railroad_id, service_id, train_number, date, time, direction)
+INSERT INTO Sighting (user_id, session_id, railroad_id, service_id, train_number, date, time, direction)
 VALUES
-    (1, 1, 1, '151', '2026-12-01', '10:15:00', 'Southbound'),
-    (1, 1, 2, '20', '2026-12-01', '11:30:00', 'Northbound');
+    (1, 1, 1, 1, '151', '2026-12-01', '10:15:00', 'Southbound'),
+    (1, 1, 1, 2, '20', '2026-12-01', '11:30:00', 'Northbound');
 
 INSERT INTO SightingEquipment (sighting_id, equipment_id)
 VALUES
@@ -77,9 +82,9 @@ VALUES
 
 -- amtrak travel journal
 
-INSERT INTO Journey (title, destination, start_date, end_date, notes)
+INSERT INTO Journey (user_id, title, destination, start_date, end_date, notes)
 VALUES
-    ('Day Trip to Culpeper', 'Culpeper, VA', '2026-12-05', '2026-12-05', 'Weekend trip');
+    (1, 'Day Trip to Culpeper', 'Culpeper, VA', '2026-12-05', '2026-12-05', 'Weekend trip');
 
 INSERT INTO Ride (
     journey_id,
@@ -130,10 +135,10 @@ VALUES
 
 -- photo gallery
 
-INSERT INTO Photo (file_path, date, caption)
+INSERT INTO Photo (user_id, file_path, date, caption)
 VALUES
-    ('photos/sample1.jpg', '2026-12-01', 'Amtrak locomotive at Charlottesville'),
-    ('photos/sample2.jpg', '2026-12-05', 'Day trip to Culpeper');
+    (1, 'photos/sample1.jpg', '2026-12-01', 'Amtrak locomotive at Charlottesville'),
+    (1, 'photos/sample2.jpg', '2026-12-05', 'Day trip to Culpeper');
 
 INSERT INTO PhotoAssociation (photo_id, sighting_id, equipment_id)
 VALUES
@@ -143,12 +148,6 @@ INSERT INTO PhotoAssociation (photo_id, journey_id, ride_id)
 VALUES
     (2, 1, 1);
 
-
--- account management
-
-INSERT INTO User (username, password_hash)
-VALUES
-    ('test_user', 'placeholder_hash');
 
 COMMIT;
 railfan_journal
