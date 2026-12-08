@@ -11,6 +11,14 @@ $flashMessage = $_SESSION['flash_message'] ?? '';
 unset($_SESSION['flash_message']);
 
 $pageTitle = $pageTitle ?? 'Railfan Journal';
+$encyclopediaManageLinks = [
+    'railroads' => ['/encyclopedia/manage.php?entity=railroad', 'Manage Railroads'],
+    'manufacturers' => ['/encyclopedia/manage.php?entity=manufacturer', 'Manage Manufacturers'],
+    'models' => ['/encyclopedia/manage.php?entity=model', 'Manage Equipment Models'],
+    'equipment' => ['/encyclopedia/manage.php?entity=equipment', 'Manage Equipment'],
+    'stations' => ['/encyclopedia/manage-routes.php?entity=station', 'Manage Stations'],
+    'routes' => ['/encyclopedia/manage-routes.php?entity=service', 'Manage Routes'],
+];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -54,10 +62,6 @@ $pageTitle = $pageTitle ?? 'Railfan Journal';
                 <a href="/encyclopedia/equipment.php"<?php if ($encyclopediaSection === 'equipment'): ?> aria-current="page"<?php endif; ?>>Equipment</a>
                 <a href="/encyclopedia/stations.php"<?php if ($encyclopediaSection === 'stations'): ?> aria-current="page"<?php endif; ?>>Stations</a>
                 <a href="/encyclopedia/routes.php"<?php if ($encyclopediaSection === 'routes'): ?> aria-current="page"<?php endif; ?>>Routes</a>
-                <?php if (isset($_SESSION['user_id'])): ?>
-                    <a href="/encyclopedia/manage.php"<?php if ($encyclopediaSection === 'manage'): ?> aria-current="page"<?php endif; ?>>Manage Records</a>
-                    <a href="/encyclopedia/manage-routes.php"<?php if ($encyclopediaSection === 'manage-routes'): ?> aria-current="page"<?php endif; ?>>Manage Stations/Routes</a>
-                <?php endif; ?>
             </nav>
         <?php endif; ?>
     </header>
@@ -65,5 +69,15 @@ $pageTitle = $pageTitle ?? 'Railfan Journal';
         <?php if ($flashMessage !== ''): ?>
             <p class="form-message form-message--success" role="status">
                 <?= htmlspecialchars($flashMessage, ENT_QUOTES, 'UTF-8') ?>
+            </p>
+        <?php endif; ?>
+        <?php if (
+            isset($_SESSION['user_id'], $encyclopediaSection)
+            && isset($encyclopediaManageLinks[$encyclopediaSection])
+        ): ?>
+            <p class="page-action">
+                <a class="button-link" href="<?= htmlspecialchars($encyclopediaManageLinks[$encyclopediaSection][0], ENT_QUOTES, 'UTF-8') ?>">
+                    <?= htmlspecialchars($encyclopediaManageLinks[$encyclopediaSection][1], ENT_QUOTES, 'UTF-8') ?>
+                </a>
             </p>
         <?php endif; ?>
