@@ -56,6 +56,7 @@ $pageTitle = $pageTitle ?? 'Railfan Journal';
                 <a href="/encyclopedia/routes.php"<?php if ($encyclopediaSection === 'routes'): ?> aria-current="page"<?php endif; ?>>Routes</a>
                 <?php if (isset($_SESSION['user_id'])): ?>
                     <a href="/encyclopedia/manage.php"<?php if ($encyclopediaSection === 'manage'): ?> aria-current="page"<?php endif; ?>>Manage Records</a>
+                    <a href="/encyclopedia/manage-routes.php"<?php if ($encyclopediaSection === 'manage-routes'): ?> aria-current="page"<?php endif; ?>>Manage Stations/Routes</a>
                 <?php endif; ?>
             </nav>
         <?php endif; ?>
