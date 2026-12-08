@@ -2,6 +2,37 @@ USE railfan_journal;
 
 START TRANSACTION;
 
+-- clear data
+
+SET FOREIGN_KEY_CHECKS = 0;
+
+TRUNCATE TABLE PhotoAssociation;
+TRUNCATE TABLE Photo;
+
+TRUNCATE TABLE Expense;
+TRUNCATE TABLE RideEquipment;
+TRUNCATE TABLE RideSegment;
+TRUNCATE TABLE Ride;
+TRUNCATE TABLE Journey;
+
+TRUNCATE TABLE SightingEquipment;
+TRUNCATE TABLE Sighting;
+TRUNCATE TABLE Session;
+TRUNCATE TABLE Location;
+
+TRUNCATE TABLE ServiceSegment;
+TRUNCATE TABLE RouteSegment;
+TRUNCATE TABLE Service;
+TRUNCATE TABLE Station;
+TRUNCATE TABLE Equipment;
+TRUNCATE TABLE EquipmentModel;
+TRUNCATE TABLE Manufacturer;
+TRUNCATE TABLE Railroad;
+
+TRUNCATE TABLE User;
+
+SET FOREIGN_KEY_CHECKS = 1;
+
 -- account management
 
 -- Development-only sample account. The personal sample records belong to it.
@@ -49,7 +80,14 @@ VALUES
 INSERT INTO Station (station_code, name, city, state, latitude, longitude)
 VALUES
     ('CVS', 'Union Station', 'Charlottesville', 'VA', 38.0315, -78.4917),
-    ('CLP', 'Culpeper Station', 'Culpeper', 'VA', 38.4724, -77.9934);
+    ('CLP', 'Culpeper Station', 'Culpeper', 'VA', 38.4724, -77.9934),
+    ('WAS', 'Union Station', 'Washington', 'DC', 38.8971, -77.0064),
+    ('ALX', 'Alexandria Union Station', 'Alexandria', 'VA', 38.8065, -77.0625),
+    ('MSS', 'Manassas Station', 'Manassas', 'VA', 38.7502, -77.4728),
+    ('LYH', 'Kemper Street Station', 'Lynchburg', 'VA', 37.4066, -79.1569),
+    ('RNK', 'Roanoke Station', 'Roanoke', 'VA', 37.2726, -79.9408),
+    ('STA', 'Staunton Station', 'Staunton', 'VA', 38.1479, -79.0719),
+    ('DAN', 'Danville Station', 'Danville', 'VA', 36.5859, -79.3845);
 
 INSERT INTO Service (name)
 VALUES
@@ -59,13 +97,39 @@ VALUES
 
 INSERT INTO RouteSegment (station_a, station_b, distance)
 VALUES
-    ('CVS', 'CLP', 44.00);
+    ('CVS', 'CLP', 44.00),
+    ('WAS', 'ALX', 8.00),
+    ('ALX', 'MSS', 26.00),
+    ('MSS', 'CLP', 35.00),
+    ('CVS', 'LYH', 60.00),
+    ('LYH', 'RNK', 53.00),
+    ('LYH', 'DAN', 67.00),
+    ('CVS', 'STA', 39.00);
 
-INSERT INTO ServiceSegment (service_id, segment_id)
+INSERT INTO ServiceSegment (service_id, segment_id, segment_order)
 VALUES
-    (1, 1),
-    (2, 1),
-    (3, 1);
+    -- Northeast Regional (Roanoke branch)
+    (1, 2, 1),
+    (1, 3, 2),
+    (1, 4, 3),
+    (1, 1, 4),
+    (1, 5, 5),
+    (1, 6, 6),
+
+    -- Crescent
+    (2, 2, 1),
+    (2, 3, 2),
+    (2, 4, 3),
+    (2, 1, 4),
+    (2, 5, 5),
+    (2, 7, 6),
+
+    -- Cardinal
+    (3, 2, 1),
+    (3, 3, 2),
+    (3, 4, 3),
+    (3, 1, 4),
+    (3, 8, 5);
 
 
 -- railfan tracker
