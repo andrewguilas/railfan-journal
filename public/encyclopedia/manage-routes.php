@@ -8,9 +8,9 @@ $pdo = require $rootDirectory . DIRECTORY_SEPARATOR
 $allowedEntities = ['station', 'service', 'segment', 'route'];
 $entityLabels = [
     'station' => 'Stations',
-    'service' => 'Services',
+    'service' => 'Routes',
     'segment' => 'Physical Segments',
-    'route' => 'Service Route Order',
+    'route' => 'Route Segment Order',
 ];
 $entity = $_GET['entity'] ?? 'station';
 $entity = is_string($entity) && in_array($entity, $allowedEntities, true)
@@ -74,7 +74,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $segmentId = filter_var($_POST['segment_id'] ?? null, FILTER_VALIDATE_INT);
                     if ($serviceId === false || $serviceId === null || $serviceId < 1
                         || $segmentId === false || $segmentId === null || $segmentId < 1) {
-                        $errors[] = 'Invalid service route record.';
+                        $errors[] = 'Invalid route segment record.';
                     } else {
                         $statement = $pdo->prepare(
                             'DELETE FROM ServiceSegment
@@ -180,9 +180,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $id = filter_var($_POST['id'] ?? null, FILTER_VALIDATE_INT);
 
                     if ($name === '') {
-                        $errors[] = 'Service name is required and must be 100 characters or fewer.';
+                        $errors[] = 'Route name is required and must be 100 characters or fewer.';
                     } elseif ($action === 'update' && ($id === false || $id === null || $id < 1)) {
-                        $errors[] = 'Invalid service ID.';
+                        $errors[] = 'Invalid route ID.';
                     }
 
                     if (!$errors) {
@@ -263,7 +263,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     if ($serviceId === false || $serviceId === null || $serviceId < 1
                         || $segmentId === false || $segmentId === null || $segmentId < 1) {
-                        $errors[] = 'Choose a service and a physical segment.';
+                        $errors[] = 'Choose a route and a physical segment.';
                     }
                     if ($segmentOrder === false || $segmentOrder === null || $segmentOrder < 1) {
                         $errors[] = 'Segment order must be a positive whole number.';
@@ -427,7 +427,7 @@ require $rootDirectory . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR 
 
     <?php if (($entity === 'segment' && count($stations) < 2)
         || ($entity === 'route' && (count($services) === 0 || count($segments) === 0))): ?>
-        <p>Add the required stations, services, and physical segments before creating these route records.</p>
+        <p>Add the required stations, routes, and physical segments before creating route order records.</p>
     <?php endif; ?>
 
     <form class="management-form" method="post" action="/encyclopedia/manage-routes.php?entity=<?= urlencode($entity) ?>">
@@ -457,7 +457,7 @@ require $rootDirectory . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR 
             <?php if ($editingRecord): ?>
                 <input type="hidden" name="id" value="<?= (int) $editingRecord['id'] ?>">
             <?php endif; ?>
-            <label for="name">Service name</label>
+            <label for="name">Route name</label>
             <input id="name" name="name" maxlength="100" value="<?= htmlspecialchars($editingRecord['name'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
             <label for="wikipedia_url">Wikipedia URL</label>
             <input id="wikipedia_url" name="wikipedia_url" type="url" maxlength="255" value="<?= htmlspecialchars($editingRecord['wikipedia_url'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
@@ -490,9 +490,9 @@ require $rootDirectory . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR 
                 <input type="hidden" name="original_service_id" value="<?= (int) $editingRecord['service_id'] ?>">
                 <input type="hidden" name="original_segment_id" value="<?= (int) $editingRecord['segment_id'] ?>">
             <?php endif; ?>
-            <label for="service_id">Service</label>
+            <label for="service_id">Route</label>
             <select id="service_id" name="service_id" required>
-                <option value="">Select a service</option>
+                <option value="">Select a route</option>
                 <?php foreach ($services as $service): ?>
                     <option value="<?= (int) $service['service_id'] ?>"<?php if ((int) ($editingRecord['service_id'] ?? 0) === (int) $service['service_id']): ?> selected<?php endif; ?>>
                         <?= htmlspecialchars($service['name'], ENT_QUOTES, 'UTF-8') ?>
@@ -513,7 +513,7 @@ require $rootDirectory . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR 
                     </option>
                 <?php endforeach; ?>
             </select>
-            <label for="segment_order">Position in service route</label>
+            <label for="segment_order">Position in route</label>
             <input id="segment_order" name="segment_order" type="number" step="1" min="1" value="<?= htmlspecialchars((string) ($editingRecord['segment_order'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" required>
         <?php endif; ?>
 
@@ -530,11 +530,11 @@ require $rootDirectory . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR 
                     <?php if ($entity === 'station'): ?>
                         <th scope="col">Code</th><th scope="col">Station</th><th scope="col">City</th><th scope="col">State</th>
                     <?php elseif ($entity === 'service'): ?>
-                        <th scope="col">Service</th>
+                        <th scope="col">Route</th>
                     <?php elseif ($entity === 'segment'): ?>
                         <th scope="col">First station</th><th scope="col">Second station</th><th scope="col">Distance (miles)</th>
                     <?php else: ?>
-                        <th scope="col">Service</th><th scope="col">Order</th><th scope="col">Segment</th>
+                        <th scope="col">Route</th><th scope="col">Order</th><th scope="col">Segment</th>
                     <?php endif; ?>
                     <th scope="col">Actions</th>
                 </tr>

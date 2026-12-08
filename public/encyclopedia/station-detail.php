@@ -92,9 +92,9 @@ require $rootDirectory . DIRECTORY_SEPARATOR
             <?php endif; ?>
         </dl>
 
-        <h2>Services with this station</h2>
+        <h2>Routes that include this station</h2>
         <?php if (count($services) === 0): ?>
-            <p>No services have this station in their recorded route segments.</p>
+            <p>No routes include this station in their recorded segments.</p>
         <?php else: ?>
             <ul>
                 <?php foreach ($services as $service): ?>

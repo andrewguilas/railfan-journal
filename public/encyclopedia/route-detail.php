@@ -94,7 +94,7 @@ require $rootDirectory . DIRECTORY_SEPARATOR
 <section>
     <?php if ($service === null): ?>
         <h1>Route Not Found</h1>
-        <p>The requested service route does not exist.</p>
+        <p>The requested route does not exist.</p>
         <p><a href="/encyclopedia/routes.php">Back to routes</a></p>
     <?php else: ?>
         <h1><?= htmlspecialchars($service['name'], ENT_QUOTES, 'UTF-8') ?></h1>

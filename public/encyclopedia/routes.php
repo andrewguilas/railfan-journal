@@ -93,7 +93,7 @@ require $rootDirectory . DIRECTORY_SEPARATOR
     <p>Stations are listed in the order of the recorded route segments.</p>
 
     <?php if (count($services) === 0): ?>
-        <p>No services have been added yet.</p>
+        <p>No routes have been added yet.</p>
     <?php else: ?>
         <?php foreach ($services as $service): ?>
             <section class="route-service">
@@ -113,7 +113,7 @@ require $rootDirectory . DIRECTORY_SEPARATOR
                 <?php endif; ?>
 
                 <?php if (count($service['stations']) === 0): ?>
-                    <p>No stations have been recorded for this service yet.</p>
+                    <p>No stations have been recorded for this route yet.</p>
                 <?php else: ?>
                     <div class="record-table">
                         <table>
